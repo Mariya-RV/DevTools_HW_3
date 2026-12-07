@@ -1,3 +1,10 @@
 #!/usr/bin/env bash
-printf 'Проверка доступности ещё не реализована.\n' >&2
-exit 1
+
+set -euo pipefail
+
+url="$1"
+
+status=$(curl -sS --max-time 3 -o /dev/null \
+    -w '%{http_code}' "$url")
+
+[[ "$status" == "200" ]]
